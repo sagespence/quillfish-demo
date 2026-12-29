@@ -1,0 +1,11 @@
+Images and fonts shipped with this site
+
+Drawings (the fish mark and favicon, the large fish, the six dish prints, the harbour scene and the laid table):
+original SVG artwork drawn for this demonstration and released with the project under its licence
+(Apache-2.0, see package.json). No photographs are used.
+
+Fonts, both under the SIL Open Font License 1.1, self-hosted from the npm packages:
+- Big Shoulders, Copyright 2019 The Big Shoulders Project Authors
+  https://github.com/xotypeco/big_shoulders (@fontsource-variable/big-shoulders 5.3.1)
+- Schibsted Grotesk, Copyright 2023 The Schibsted-Grotesk Project Authors
+  https://github.com/schibsted/schibsted-grotesk (@fontsource-variable/schibsted-grotesk 5.3.1)

@@ -1,0 +1,205 @@
+.sheet { position: fixed; inset: 0; z-index: 30; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgb(19 42 67 / .33); }
+.chat-panel {
+  position: absolute;
+  inset: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  background: var(--paper);
+  color: var(--ink);
+}
+.chat-header {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 65px;
+  padding: 9px 18px;
+  border-bottom: 2px solid var(--ink);
+}
+.chat-header div { display: flex; align-items: center; gap: 10px; }
+.chat-header div svg { width: 39px; flex: none; }
+.chat-header h2, .chat-intro h3 {
+  margin: 0;
+  font: 900 2.35rem/.93 var(--display);
+  text-transform: uppercase;
+}
+.chat-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+.demo-label {
+  grid-row: 2;
+  margin: 0;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--rule);
+  background: #e0e9ed;
+  color: var(--secondary);
+  font-size: .85rem;
+  line-height: 1.35;
+}
+.chat-feed {
+  grid-row: 3;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 18px;
+  overflow-wrap: anywhere;
+}
+.chat-intro h3 { font-size: 1.75rem; }
+.chat-intro p { margin: 7px 0 15px; color: var(--secondary); }
+.suggestions { display: grid; gap: 6px; }
+.suggestions button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.suggestions svg { flex: none; }
+.exchange + .exchange { margin-top: 20px; }
+.question {
+  margin: 0 0 12px auto;
+  width: fit-content;
+  max-width: 90%;
+  padding: 9px 12px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.answer p, .answer ul, .answer ol { margin: 0 0 10px; }
+.answer ul { padding-left: 20px; }
+.answer ol { padding-left: 26px; }
+.answer li { margin-bottom: 3px; }
+.chat-notice, .working {
+  margin: 9px 0 0;
+  color: var(--secondary);
+  font-size: .9rem;
+}
+.chat-notice { padding: 5px 9px; border-left: 2px solid var(--rust); }
+/* A delay, not a movement, so it also applies when the visitor asks for reduced motion. */
+.chat-panel .chat-notice.is-held { animation: held-notice 0s linear 1.2s backwards !important; }
+@keyframes held-notice { from { visibility: hidden; } }
+.approval-card {
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid var(--ink);
+  border-top: 3px solid var(--rust);
+}
+.approval-card h3 { margin: 0; font: 850 1.45rem/1.1 var(--display); text-transform: uppercase; }
+.approval-card dl { display: flex; flex-wrap: wrap; gap: 8px 15px; margin: 12px 0; }
+.approval-card dt { color: var(--secondary); font-size: .77rem; }
+.approval-card dd { margin: 0; font-weight: 720; }
+.approval-card p { margin: 9px 0; }
+.card-controls { display: flex; gap: 8px; }
+.card-controls button, .chat-send {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 800;
+}
+.card-controls button + button { background: transparent; }
+.card-controls button:disabled, .chat-send:disabled {
+  background: #e0e9ed;
+  border-color: var(--rule);
+  color: var(--secondary);
+}
+.approval-card .card-status { margin: 7px 0 0; color: var(--secondary); font-size: .86rem; }
+.chat-next {
+  grid-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  max-height: 34dvh;
+  overflow: auto;
+  padding: 9px 18px;
+  border-top: 1px solid var(--rule);
+}
+.chat-next button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: .92rem;
+}
+.chat-next button.chat-reply { border-color: var(--ink); background: #fff; font-weight: 750; }
+.chat-next button:disabled { color: var(--secondary); }
+.chat-hint { color: var(--secondary); font-size: .9rem; }
+.chat-feed:focus-visible { outline-offset: -3px; }
+.chat-waiting {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--rule);
+  color: var(--secondary);
+  font-size: .9rem;
+}
+/* What a signed-out visitor is told about the free answers. */
+.free-note {
+  grid-row: 5;
+  max-height: 34dvh;
+  overflow: auto;
+  padding: 9px 18px;
+  border-top: 1px solid var(--rule);
+  background: #e0e9ed;
+  color: var(--secondary);
+  font-size: .82rem;
+  line-height: 1.35;
+}
+.free-note p { margin: 0; }
+.free-note p + p { margin-top: 3px; }
+.free-note .aic-connect-button { margin-top: 7px; }
+.chat-form, .connect-area {
+  grid-row: 6;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 18px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ink);
+}
+.chat-form textarea {
+  min-width: 0;
+  flex: 1;
+  min-height: 50px;
+  max-height: 140px;
+  resize: none;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.chat-form textarea:focus { outline: 2px solid var(--rust); outline-offset: -2px; }
+.chat-panel .aic-connect-button { min-height: 44px; }
+
+/* Hover only for a real pointer: on a touch screen it would stay on the last button tapped. */
+@media (hover: hover) {
+  .chat-close:hover { background: var(--ink); color: var(--paper); }
+  .suggestions button:hover { border-color: var(--ink); }
+  .card-controls button:enabled:hover, .chat-send:enabled:hover { background: var(--ink); color: var(--paper); }
+  .chat-next button:enabled:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+}
+
+@media (min-width: 780px) {
+  .chat-panel {
+    left: auto;
+    width: min(456px, 46vw);
+    border-left: 2px solid var(--ink);
+  }
+  .chat-header, .chat-feed, .chat-next, .free-note, .chat-form, .connect-area, .demo-label { padding-inline: 23px; }
+}

@@ -1,0 +1,422 @@
+@import './chat.css';
+
+:root {
+  color-scheme: light;
+  --paper: #eff4f5;
+  --ink: #132a43;
+  --secondary: #42586c;
+  --rule: #a8bac4;
+  --signal: #ff6c46;
+  --rust: #a33319;
+  --tint: #dde8ec;
+  --ink-rule: #4f6778;
+  --on-ink-soft: #c5d5de;
+  --field: #fff;
+  --display: 'Big Shoulders Variable', 'Arial Narrow', sans-serif;
+  --text: 'Schibsted Grotesk Variable', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 var(--text);
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-bottom: 84px; }
+body { margin: 0; }
+button, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+h1, h2, h3, h4 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+p, dd { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+main:focus { outline: none; }
+.visually-hidden, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus { position: fixed; z-index: 20; top: 10px; left: 10px; padding: 12px; background: var(--paper); }
+.skip-link { border: 2px solid var(--ink); color: var(--ink); }
+.page-width { width: min(calc(100% - 36px), 1240px); margin-inline: auto; }
+
+/* Every page fills at least the screen, with the footer at its foot. */
+.site { display: flex; flex-direction: column; min-height: 100dvh; }
+main, .page { display: flex; flex-direction: column; flex: 1 0 auto; }
+h1:focus:not(:focus-visible) { outline: none; }
+
+/* Buttons */
+.button-solid, .button-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+}
+.button-solid { background: var(--signal); color: var(--ink); }
+.button-line { background: transparent; color: var(--ink); }
+.button-solid:hover, .button-line:hover { background: var(--ink); color: var(--paper); }
+.button-solid:active, .button-line:active, .booking button:active { transform: scale(.98); }
+
+/* Top of the page */
+.demo-note {
+  margin: 0;
+  padding: 8px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .85rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.masthead { border-bottom: 2px solid var(--ink); background: var(--paper); }
+.masthead-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 64px;
+  text-decoration: none;
+  font: 900 1.7rem/.9 var(--display);
+  text-transform: uppercase;
+}
+.wordmark svg { width: 40px; flex: none; }
+.wordmark small { display: block; margin-top: 4px; font: 700 .72rem/1 var(--text); text-transform: none; }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+nav a:hover, nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--rust);
+  text-decoration-thickness: 2px;
+}
+nav a[aria-current='page'] { color: var(--rust); text-decoration-thickness: 4px; }
+.button-solid[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.masthead nav { display: flex; width: 100%; justify-content: space-between; border-top: 1px solid var(--rule); }
+.masthead-actions { display: none; }
+
+/* Hero */
+.hero { display: grid; gap: 8px; padding-block: 20px 22px; }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 0 0 14px; }
+.status strong { padding: 2px 9px; background: var(--tint); }
+.status.is-open strong { background: var(--signal); }
+.catch h1 {
+  margin: 0;
+  font: 950 clamp(5.4rem, 27vw, 9rem)/.84 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+}
+.catch h1 span { color: var(--rust); }
+.catch-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  margin: 18px 0 0;
+  font: 850 2.1rem/1 var(--display);
+  text-transform: uppercase;
+}
+.catch-name span { color: var(--rust); }
+.catch-description { margin: 6px 0 0; color: var(--secondary); font-size: 1.05rem; }
+.fish-print { display: block; width: 100%; height: auto; aspect-ratio: 606 / 344; }
+
+/* Booking ticket */
+.booking { background: var(--signal); border-block: 2px solid var(--ink); }
+.booking-inner { padding-block: 22px 18px; }
+.booking h1, .booking h2 { margin: 0 0 14px; font: 920 2.9rem/.95 var(--display); text-transform: uppercase; }
+.booking form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.booking > .booking-inner > p { margin: 12px 0 0; font-size: .92rem; font-weight: 600; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-weight: 750; font-size: .92rem; }
+.field-day, .booking form button { grid-column: 1 / -1; }
+.field select {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 38px 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23132a43' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 13px center;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.booking form button {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+}
+.booking form button:hover { background: var(--paper); color: var(--ink); }
+.booking :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Section headings */
+.menu h1, .harbour h1, .visit h1, .visit h2, .not-found h1 {
+  margin: 0;
+  font: 920 clamp(3.1rem, 13vw, 5.6rem)/.93 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.015em;
+}
+
+.visit h1, .visit h2 { font-size: clamp(3.1rem, 6vw, 4.5rem); }
+.visit h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+
+/* Menu */
+.menu { padding-block: 24px 30px; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 22px; }
+.section-heading h1 { width: 100%; }
+.section-heading p { margin: 0 auto 0 0; max-width: 46ch; padding-bottom: 8px; color: var(--secondary); }
+.section-heading .button-line { margin-bottom: 6px; }
+.course h2 {
+  margin: 20px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+  font: 850 1.75rem/1 var(--display);
+  text-transform: uppercase;
+}
+.dishes { display: grid; margin: 0; padding: 0; list-style: none; }
+.dishes li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.plate { background: var(--tint); padding: 6px; }
+.dish-print { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.dish-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.dish-title h3 { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+.price { font: 850 1.5rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.dish p { margin: 5px 0 0; color: var(--secondary); font-size: .94rem; line-height: 1.4; }
+.dish .tags { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; color: var(--rust); font-weight: 750; }
+.tag-catch { padding-inline: 6px; background: var(--ink); color: var(--paper); }
+
+/* The place */
+.harbour { flex: 1 0 auto; padding-block: 24px 30px; background: var(--ink); color: var(--paper); }
+.harbour :focus-visible { outline-color: var(--signal); }
+/* The drawings are made for a pale plate, also on this dark page. */
+.harbour .plate { color: var(--ink); }
+.site:has(.harbour) .footer { border-top-color: transparent; }
+.harbour-print { display: block; width: 100%; height: 160px; margin-top: 14px; }
+.house-notes { display: grid; margin-block: 16px 0; padding: 0; list-style: none; }
+.house-notes li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding-block: 14px;
+  border-top: 1px solid var(--ink-rule);
+}
+.house-notes h2 { margin: 0; font: 850 1.75rem/1 var(--display); text-transform: uppercase; }
+.house-notes p { margin: 6px 0 0; max-width: 34ch; color: var(--on-ink-soft); }
+
+/* Hours and booking facts */
+.visit { display: grid; align-content: start; gap: 34px; padding-block: 24px 36px; }
+.today { margin: 14px 0 18px; padding: 14px 16px; background: var(--tint); border-left: 6px solid var(--signal); }
+.today p { margin: 0; font-weight: 750; }
+.today .today-hours { margin-block: 4px; font: 900 2.6rem/1 var(--display); text-transform: uppercase; }
+.today .week-status { font-weight: 600; }
+.week table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.week th, .week td { padding: 9px 8px; border-bottom: 1px solid var(--rule); text-align: left; }
+.week th { font-weight: 650; }
+.week td { text-align: right; font-variant-numeric: tabular-nums; }
+.week .is-today { background: var(--ink); color: var(--paper); }
+.week small { margin-left: 6px; padding-inline: 6px; background: var(--signal); color: var(--ink); font-size: .8rem; font-weight: 750; }
+.zone { margin: 10px 0 0; color: var(--secondary); font-size: .9rem; }
+.before dl { margin: 22px 0; border-top: 2px solid var(--ink); }
+.before dl div { padding-block: 13px; border-bottom: 1px solid var(--rule); }
+.before dt { font-weight: 800; }
+.before dd { margin: 3px 0 0; color: var(--secondary); }
+
+/* Home: a taste of each of the other pages. The whole row is the link. */
+.teasers { display: grid; padding-block: 8px 24px; }
+.teaser {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.teaser h2 { margin: 0; font: 850 1.75rem/1 var(--display); text-transform: uppercase; }
+.teaser h2 a { text-decoration: underline; text-decoration-color: var(--rust); text-underline-offset: 5px; }
+.teaser h2 a::after { content: ''; position: absolute; inset: 0; }
+.teaser p { margin: 6px 0 0; color: var(--secondary); font-size: .94rem; line-height: 1.4; }
+.plate.is-night { background: var(--ink); }
+.plate .harbour-print { height: auto; aspect-ratio: 4 / 3; margin: 0; }
+.plate.is-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  text-align: center;
+  font: 900 2rem/1 var(--display);
+  text-transform: uppercase;
+}
+.plate.is-day span { margin-top: 3px; font: 750 .9rem/1.2 var(--text); text-transform: none; }
+
+/* Booking page and not-found page */
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 5px; }
+.how { padding-block: 26px 34px; }
+.how h2 { margin: 0; font: 850 1.75rem/1 var(--display); text-transform: uppercase; }
+.how ol { margin: 14px 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; counter-reset: step; }
+.how li { padding-block: 9px; border-bottom: 1px solid var(--rule); counter-increment: step; }
+.how li::before {
+  content: counter(step);
+  display: inline-block;
+  min-width: 1.5em;
+  color: var(--rust);
+  font: 900 1.35rem/1 var(--display);
+}
+.how p { max-width: 60ch; color: var(--secondary); }
+.not-found { padding-block: 48px; }
+.not-found > svg { width: 120px; }
+.not-found h1 { margin-top: 14px; }
+
+/* Foot of the page, and the phone's booking bar */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex: none;
+  padding-block: 10px 86px;
+  border-top: 2px solid var(--ink);
+}
+.footer nav { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.quick-bar {
+  position: fixed;
+  z-index: 8;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 18px max(9px, env(safe-area-inset-bottom));
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+/* The sign that a table request waits, outside the chat: above the phone's bar. The foot of the page makes room
+   for it, so that nothing is left under it at the end of a page. */
+.waiting-sign { position: fixed; z-index: 9; inset: auto 0 calc(59px + max(9px, env(safe-area-inset-bottom))); }
+.waiting-sign button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 18px;
+  border: 0;
+  border-top: 3px solid var(--signal);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+}
+.waiting-go { flex: none; padding: 6px 12px; background: var(--signal); color: var(--ink); font-weight: 800; }
+.waiting-sign button:hover .waiting-go { background: var(--paper); }
+.waiting-sign button:focus-visible { outline-color: var(--signal); outline-offset: -6px; }
+.waiting-sign:not(:empty) + .site .footer { padding-bottom: 150px; }
+html:has(.waiting-sign button) { scroll-padding-bottom: 150px; }
+
+@media (max-width: 599px) {
+  .page > .hero ~ .booking { display: none; }
+  /* The header already names the restaurant; the foot keeps the page links in one short row. */
+  .footer .wordmark { display: none; }
+  .footer nav { width: 100%; justify-content: space-between; column-gap: 8px; }
+  .wordmark { min-height: 56px; }
+}
+
+@media (min-width: 600px) {
+  .teasers { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; padding-block: 24px 36px; }
+  .teaser { grid-template-columns: minmax(0, 1fr); align-content: start; border-bottom: 0; }
+  .teaser .plate { height: 190px; }
+  .teaser .plate > svg { width: 100%; height: 100%; aspect-ratio: auto; }
+  .plate.is-day { font-size: 3.4rem; }
+  .plate.is-day span { font-size: 1.1rem; }
+  .dishes { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+  .dishes li { display: flex; flex-direction: column; gap: 12px; border-bottom: 0; padding-bottom: 4px; }
+  .plate { width: 100%; padding: 10px; }
+  .dish { width: 100%; }
+  .house-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .booking form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .field-day { grid-column: auto; }
+  .masthead nav { justify-content: flex-start; gap: 28px; }
+  .hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 24px; padding-block: 28px 32px; }
+  .catch h1 { font-size: clamp(5rem, 13vw, 11rem); }
+  .catch-name { font-size: clamp(1.6rem, 3.5vw, 2.1rem); }
+}
+
+@media (min-width: 780px) {
+  html { scroll-padding-bottom: 0; scroll-padding-top: 92px; }
+  .page-width { width: min(calc(100% - 80px), 1240px); }
+  .masthead { position: sticky; z-index: 8; top: 0; }
+  .masthead-inner { flex-wrap: nowrap; gap: 24px; min-height: 78px; }
+  .masthead nav { width: auto; gap: 28px; margin-right: auto; margin-left: 14px; border: 0; }
+  .masthead-actions { display: flex; gap: 10px; }
+  .quick-bar { display: none; }
+  .footer { padding-block: 18px 24px; }
+  /* No bar here, so the sign sits in the corner, on the side where the chat opens. */
+  .waiting-sign { inset: auto 24px 24px auto; }
+  .waiting-sign button { width: auto; border: 2px solid var(--signal); box-shadow: 0 6px 24px rgb(19 42 67 / .3); }
+  .waiting-sign:not(:empty) + .site .footer { padding-bottom: 104px; }
+  html:has(.waiting-sign button) { scroll-padding-bottom: 96px; }
+  .booking-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 34px; }
+  .booking h1, .booking h2 { grid-row: span 2; align-self: center; margin: 0; max-width: 4.5em; font-size: 3.4rem; }
+  .booking h1 { grid-row: auto; }
+  .booking form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .booking > .booking-inner > p { grid-column: 2; }
+  .menu { padding-block: 40px 48px; }
+  .section-heading h1 { width: auto; margin-right: 6px; }
+  .harbour { padding-block: 44px 40px; }
+  .harbour-print { height: clamp(250px, 27vw, 340px); }
+  .how { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 100px); }
+  .how h2 { grid-column: 1 / -1; }
+  .how ol { grid-row: span 3; margin-bottom: 0; }
+  .how p { margin: 14px 0 0; }
+  .how .page-actions { margin-top: 16px; }
+  .visit { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 100px); padding-block: 44px 56px; }
+  .how { padding-block: 44px 56px; }
+}
+
+/* A narrow desktop screen has no bottom bar, so the header keeps both buttons and tightens to fit them. */
+@media (min-width: 780px) and (max-width: 939px) {
+  .page-width { width: calc(100% - 40px); }
+  .masthead-inner { gap: 12px; }
+  .masthead nav { gap: 16px; margin-left: 0; }
+  .masthead .button-solid, .masthead .button-line { padding-inline: 10px; }
+}
+
+@media (min-width: 1080px) {
+  .house-notes li { grid-template-columns: 110px minmax(0, 1fr); }
+  .booking form { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .booking form button { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}

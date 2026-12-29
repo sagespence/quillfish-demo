@@ -1,0 +1,9 @@
+# What the build does not need. .env files stay out, so that the site key comes only from the build argument.
+node_modules
+dist
+test
+test-results
+*.log
+.env*
+.git
+.DS_Store
